@@ -1,10 +1,10 @@
+
 local Players = game:GetService("Players")
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
 
 local AUTO_FARM_URL =
     "https://raw.githubusercontent.com/TestingKnowledge/bot-obfuscator/main/obfuscated/Bloxburg_AutoFarm_Custom_GUI-2a3dfbdb85.lua"
-local UNDERSTAND_TIMEOUT = 15
 
 -- Find and click a button
 local function waitForButton(getButton, label)
@@ -94,11 +94,11 @@ end
 
 print("Roblox loaded.")
 
--- 2. Check for I Understand for up to UNDERSTAND_TIMEOUT seconds
-print("Checking for I Understand (" .. UNDERSTAND_TIMEOUT .. " seconds)...")
+-- 2. Check for I Understand for up to 7 seconds
+print("Checking for I Understand (7 seconds)...")
 
 local understandButton = nil
-local deadline = os.clock() + UNDERSTAND_TIMEOUT
+local deadline = os.clock() + 7
 
 repeat
     understandButton = findUnderstandButton()
@@ -129,7 +129,7 @@ if understandButton then
     -- Wait 4 seconds after Play
     task.wait(4)
 else
-    print("I Understand not found after " .. UNDERSTAND_TIMEOUT .. " seconds; skipping.")
+    print("I Understand not found after 7 seconds; skipping.")
 
     -- Click Play immediately
     if not clickPlayIfNeeded() then
